@@ -10,6 +10,15 @@ body{
     margin-top: 100px;
 }
 
+.light-theme {
+    background-color: white;
+    color: black;
+}
+
+.light-theme .progress-container {
+    background-color: #ddd;
+}
+
 #timer {
     font-size: 80px;
     margin: 20px;
@@ -44,6 +53,18 @@ button:hover {
 .reset {
     background-color: #f44336;
     color: white;
+}
+
+.light-theme .start {
+    background-color: #4CAF50;
+}
+
+.light-theme .pause {
+    background-color: #ff9800;
+}
+
+.light-theme .reset {
+    background-color: #f44336;
 }
 
 .progress-container {

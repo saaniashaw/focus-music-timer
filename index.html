@@ -8,6 +8,9 @@
 </head>
 <body>
     <h1>Focus Music Timer</h1>
+    <button id="themeButton">Light Mode</button>
+
+
     <label for="sessionTime">Choose Session:</label>
 
     <select id="sessionTime">
@@ -16,8 +19,14 @@
         <option value="50">50 Minutes</option>
         <option value="90">90 Minutes</option>
         <option value="120">120 Minutes</option>
-
     </select>
+
+    <label for="customTime">Or Enter Custom Minutes:</label>
+    
+    <input type="number" id="customTime" min="1" placeholder="Enter minutes" />
+
+    <button id="applyTime">Apply</button>
+
     <h2 id="timer">00:00</h2>
     <div class= "progress-container">
         <div id= "progress-bar"></div>
@@ -25,6 +34,8 @@
     <button id="startButton" class="start">Start Focus Session</button>
     <button id="pauseButton" class="pause">Pause Focus Session</button>
     <button id="resetButton" class="reset">Reset Focus Session</button>
+    <h3>Completed Sessions</h3>
+    <ul id="historyList"></ul>
     <audio id="focusMusic" loop>
         <source src="focus-music.mp3" type="audio/mpeg">
     </audio>
