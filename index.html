@@ -31,6 +31,12 @@
     <div class= "progress-container">
         <div id= "progress-bar"></div>
     </div>
+
+    <label for="soundSelect">Choose Focus Sound:</label>
+    <select id="soundSelect">
+        <option value="focus-music.mp3">Default</option>
+    </select>
+
     <p id="statusMessage"></p>
     <button id="startButton" class="start">Start Focus Session</button>
     <button id="pauseButton" class="pause">Pause Focus Session</button>
@@ -43,7 +49,7 @@
     <p id="sessionsCompleted">Sessions Completed: 0</p>
     <p id="totalFocusTime">Total Focus Time: 0 min</p>
     <audio id="focusMusic" loop>
-        <source src="focus-music.mp3" type="audio/mpeg">
+        <source src="./audio/focus-music.mp3" type="audio/mpeg">
     </audio>
     <script src="script.js"></script>
 </body>
