@@ -5,11 +5,14 @@ const pauseButton = document.getElementById('pauseButton');
 const resetButton = document.getElementById('resetButton');
 const music = document.getElementById('focusMusic');
 const progressBar = document.getElementById('progress-bar');
+const statusMessage = document.getElementById('statusMessage');
 const themeButton = document.getElementById('themeButton');
 const customTime = document.getElementById('customTime');
 const applyTime = document.getElementById('applyTime');
 const historyList = document.getElementById('historyList');
-
+const clearHistory = document.getElementById('clearHistory');
+const sessionsCompleted = document.getElementById('sessionsCompleted');
+const totalFocusTime = document.getElementById('totalFocusTime');
 
 function getSelectedTime() {
     return Number(sessionTime.value) * 60;
@@ -21,6 +24,10 @@ let timerStarted = false;
 let totalTime = getSelectedTime();
 let customTimeApplied = false;
 let sessionHistory = [];
+let stats = {
+    sessionsCompleted: 0,
+    totalFocusTime: 0
+};
 
 function updateTimer() {
     const minutes = Math.floor(timeLeft / 60);
@@ -42,14 +49,22 @@ function startTimer() {
             clearInterval(timer);
             timer = null;
             timerStarted = false;
+            customTimeApplied = false;
 
             music.pause();
             music.currentTime = 0;
+            statusMessage.textContent = 'Focus session completed!';
 
             sessionHistory.push(`${Math.floor(totalTime / 60)} min`);
             renderHistory();
 
-            alert('Focus session completed!');
+            stats.sessionsCompleted++;
+            stats.totalFocusTime += Math.floor(totalTime / 60);
+            updateStats();
+
+            localStorage.setItem('stats', JSON.stringify(stats));
+
+            localStorage.setItem('sessionHistory', JSON.stringify(sessionHistory)); 
         }
     }, 1000);
 }
@@ -96,7 +111,38 @@ function renderHistory() {
     });
 }
 
+function loadHistory() {
+    const savedHistory = localStorage.getItem('sessionHistory');
+
+    if(savedHistory) {
+        sessionHistory = JSON.parse(savedHistory);
+        renderHistory();
+    }
+}
+
+clearHistory.addEventListener('click',() => {
+    sessionHistory = [];
+    localStorage.removeItem('sessionHistory');
+    renderHistory();
+});
+
+function updateStats() {
+    sessionsCompleted.textContent = `Sessions Completed: ${stats.sessionsCompleted}`;
+    totalFocusTime.textContent = `Total Focus Time: ${stats.totalFocusTime} min`;
+}
+
+function loadStats() {
+    const savedStats = localStorage.getItem('stats');
+
+    if(savedStats) {
+        stats = JSON.parse(savedStats);
+        updateStats();
+    }
+}
+
 startButton.addEventListener('click', () => {
+    statusMessage.textContent = '';
+
     if (!timerStarted) {
         if (!customTimeApplied) {
             timeLeft = getSelectedTime();
@@ -175,3 +221,5 @@ applyTime.addEventListener('click', () => {
 
 loadSavedSession();
 loadTheme();
+loadHistory();
+loadStats();
