@@ -1,107 +1,505 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10121b">
-  <meta name="description" content="A calm workspace to focus, listen to ambient sounds, and track your productivity.">
-  <title>FocusFlow — Focus with intention</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10121b">
+    <meta name="description" content="A calm workspace to focus, listen to music, and track your productivity.">
+
+    <title>FocusFlow — Focus with intention</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="FocusFlow home"><span class="brand-mark">✳</span><span>focus<span class="brand-light">flow</span></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <nav class="side-nav" aria-label="Main navigation">
-        <a class="nav-item active" href="#focus"><span>◷</span> Focus room</a>
-        <a class="nav-item" href="#tasks"><span>☷</span> My tasks</a>
-        <a class="nav-item" href="#insights"><span>▥</span> Insights</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="side-note"><div class="note-icon">✦</div><strong>One thing at a time.</strong><p>Small focused steps add up to meaningful progress.</p></div>
-        <button class="nav-item settings-trigger" id="themeToggle" type="button"><span id="themeIcon">☼</span><span id="themeLabel">Light appearance</span></button>
-        <div class="sidebar-foot">FOCUSFLOW <span>•</span> YOUR QUIET SPACE</div>
-      </div>
-    </aside>
 
-    <main class="main-content">
-      <header class="topbar">
-        <div><div class="eyebrow" id="todayLabel">YOUR FOCUS SPACE</div><h1>Make room for <span>deep work.</span></h1></div>
-        <div class="top-actions"><div class="live-pill"><i></i> Your time, intentionally</div><button class="avatar" type="button" aria-label="Profile">D</button></div>
-      </header>
+    <div class="app-shell">
 
-      <section class="welcome-row">
-        <div><p class="welcome-kicker">A LITTLE PROGRESS IS STILL PROGRESS</p><h2>What would you like to focus on?</h2><p class="muted">Set an intention, settle in, and give it your attention.</p></div>
-        <div class="date-chip"><span>✧</span><span id="dateText"></span></div>
-      </section>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-      <div class="dashboard-grid" id="focus">
-        <section class="panel timer-panel">
-          <div class="panel-heading"><div><span class="section-tag">FOCUS SESSION</span><h3>Your focus room</h3></div><span class="session-badge" id="sessionStatus">READY WHEN YOU ARE</span></div>
-          <div class="mode-tabs" role="group" aria-label="Timer mode">
-            <button class="mode-tab selected" data-mode="focus" type="button">Focus <small>25 min</small></button>
-            <button class="mode-tab" data-mode="short" type="button">Short break <small>5 min</small></button>
-            <button class="mode-tab" data-mode="long" type="button">Long break <small>15 min</small></button>
-          </div>
-          <div class="timer-area">
-            <div class="timer-ring" id="timerRing">
-              <svg viewBox="0 0 260 260" aria-hidden="true"><circle class="ring-track" cx="130" cy="130" r="116"></circle><circle class="ring-progress" id="ringProgress" cx="130" cy="130" r="116"></circle></svg>
-              <div class="timer-center"><span class="timer-caption" id="timerCaption">TIME TO FOCUS</span><div class="time-display" id="timerDisplay" aria-live="off">25:00</div><span class="timer-subtitle" id="timerSubtitle">A fresh start</span></div>
+            <a class="brand" href="#" aria-label="FocusFlow home">
+                <span class="brand-mark">✳</span>
+                <span>focus<span class="brand-light">flow</span></span>
+            </a>
+
+            <div class="side-label">WORKSPACE</div>
+
+            <nav class="side-nav" aria-label="Main navigation">
+                <a class="nav-item active" href="#focus">
+                    <span>◷</span> Focus room
+                </a>
+
+                <a class="nav-item" href="#tasks">
+                    <span>☷</span> My tasks
+                </a>
+
+                <a class="nav-item" href="#insights">
+                    <span>▥</span> Insights
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="side-note">
+                    <div class="note-icon">✦</div>
+                    <strong>One thing at a time.</strong>
+                    <p>Small focused steps add up to meaningful progress.</p>
+                </div>
+
+                <button class="nav-item settings-trigger" id="themeToggle" type="button">
+                    <span id="themeIcon">☼</span>
+                    <span id="themeLabel">Light appearance</span>
+                </button>
+
+                <div class="sidebar-foot">
+                    FOCUSFLOW <span>•</span> YOUR QUIET SPACE
+                </div>
+
             </div>
-          </div>
-          <div class="timer-controls"><button class="primary-btn" id="startBtn" type="button"><span>▶</span> Start focus</button><button class="icon-btn" id="resetBtn" type="button" aria-label="Reset timer" title="Reset">↺</button><button class="icon-btn" id="skipBtn" type="button" aria-label="Skip session" title="Skip session">↠</button></div>
-          <div class="timer-footer"><span><i class="tiny-dot"></i> Stay present. You’re doing great.</span><button class="text-btn" id="customBtn" type="button">Custom duration <span>＋</span></button></div>
-        </section>
+        </aside>
 
-        <section class="right-column">
-          <section class="panel intention-panel">
-            <div class="panel-heading"><div><span class="section-tag">YOUR INTENTION</span><h3>Current task</h3></div><span class="sparkle">✦</span></div>
-            <div class="current-task" id="currentTaskCard"><div class="task-empty-icon">✧</div><div><strong>No task selected</strong><p>Choose a task below or add a new one.</p></div></div>
-            <a href="#tasks" class="inline-link">Go to my tasks <span>↗</span></a>
-          </section>
-          <section class="panel sound-panel">
-            <div class="panel-heading"><div><span class="section-tag">SET THE MOOD</span><h3>Ambient sounds</h3></div><span class="sound-wave">♫</span></div>
-            <div class="sound-options">
-              <button class="sound-option active" data-sound="off" type="button"><span class="sound-emoji">⌁</span><span>Quiet</span></button>
-              <button class="sound-option" data-sound="rain" type="button"><span class="sound-emoji">☂</span><span>Rain</span></button>
-              <button class="sound-option" data-sound="forest" type="button"><span class="sound-emoji">♧</span><span>Forest</span></button>
-              <button class="sound-option" data-sound="cafe" type="button"><span class="sound-emoji">☕</span><span>Café</span></button>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <div class="eyebrow" id="todayLabel">YOUR FOCUS SPACE</div>
+                    <h1>Make room for <span>deep work.</span></h1>
+                </div>
+
+                <div class="top-actions">
+                    <div class="live-pill">
+                        <i></i> Your time, intentionally
+                    </div>
+
+                    <button class="avatar" type="button" aria-label="Profile">
+                        SS
+                    </button>
+                </div>
+
+            </header>
+
+            <!-- WELCOME -->
+            <section class="welcome-row">
+
+                <div>
+                    <p class="welcome-kicker">
+                        A LITTLE PROGRESS IS STILL PROGRESS
+                    </p>
+
+                    <h2>What would you like to focus on?</h2>
+
+                    <p class="muted">
+                        Set an intention, settle in, and give it your attention.
+                    </p>
+                </div>
+
+                <div class="date-chip">
+                    <span>✧</span>
+                    <span id="dateText"></span>
+                </div>
+
+            </section>
+
+            <!-- FOCUS DASHBOARD -->
+            <div class="dashboard-grid" id="focus">
+
+                <!-- TIMER -->
+                <section class="panel timer-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="section-tag">FOCUS SESSION</span>
+                            <h3>Your focus room</h3>
+                        </div>
+
+                        <span class="session-badge" id="sessionStatus">
+                            READY WHEN YOU ARE
+                        </span>
+
+                    </div>
+
+                    <!-- TIMER MODES -->
+                    <div class="mode-tabs" role="group" aria-label="Timer mode">
+
+                        <button class="mode-tab selected" data-mode="focus" type="button">
+                            Focus <small>25 min</small>
+                        </button>
+
+                        <button class="mode-tab" data-mode="short" type="button">
+                            Short break <small>5 min</small>
+                        </button>
+
+                        <button class="mode-tab" data-mode="long" type="button">
+                            Long break <small>15 min</small>
+                        </button>
+
+                    </div>
+
+                    <!-- CIRCULAR TIMER -->
+                    <div class="timer-area">
+
+                        <div class="timer-ring" id="timerRing">
+
+                            <svg viewBox="0 0 260 260" aria-hidden="true">
+
+                                <circle class="ring-track" cx="130" cy="130" r="116">
+                                </circle>
+
+                                <circle class="ring-progress" id="ringProgress" cx="130" cy="130" r="116">
+                                </circle>
+
+                            </svg>
+
+                            <div class="timer-center">
+
+                                <span class="timer-caption" id="timerCaption">
+                                    TIME TO FOCUS
+                                </span>
+
+                                <div class="time-display" id="timerDisplay" aria-live="off">
+                                    25:00
+                                </div>
+
+                                <span class="timer-subtitle" id="timerSubtitle">
+                                    A fresh start
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TIMER BUTTONS -->
+                    <div class="timer-controls">
+
+                        <button class="primary-btn" id="startBtn" type="button">
+                            <span>▶</span> Start focus
+                        </button>
+
+                        <button class="icon-btn" id="resetBtn" type="button" aria-label="Reset timer" title="Reset">
+                            ↺
+                        </button>
+
+                        <button class="icon-btn" id="skipBtn" type="button" aria-label="Skip session"
+                            title="Skip session">
+                            ↠
+                        </button>
+
+                    </div>
+
+                    <div class="timer-footer">
+
+                        <span>
+                            <i class="tiny-dot"></i>
+                            Stay present. You’re doing great.
+                        </span>
+
+                        <button class="text-btn" id="customBtn" type="button">
+                            Custom duration <span>＋</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- RIGHT COLUMN -->
+                <section class="right-column">
+
+                    <!-- CURRENT TASK -->
+                    <section class="panel intention-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <span class="section-tag">YOUR INTENTION</span>
+                                <h3>Current task</h3>
+                            </div>
+
+                            <span class="sparkle">✦</span>
+
+                        </div>
+
+                        <div class="current-task" id="currentTaskCard">
+
+                            <div class="task-empty-icon">✧</div>
+
+                            <div>
+                                <strong>No task selected</strong>
+                                <p>Choose a task below or add a new one.</p>
+                            </div>
+
+                        </div>
+
+                        <a href="#tasks" class="inline-link">
+                            Go to my tasks <span>↗</span>
+                        </a>
+
+                    </section>
+
+                    <!-- FOCUS MUSIC -->
+                    <section class="panel sound-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <span class="section-tag">SET THE MOOD</span>
+                                <h3>Focus music</h3>
+                            </div>
+
+                            <span class="sound-wave">♫</span>
+
+                        </div>
+
+                        <div class="sound-options">
+
+                            <button class="sound-option active" data-sound="off" type="button">
+                                <span class="sound-emoji">⌁</span>
+                                <span>Quiet</span>
+                            </button>
+
+                            <button class="sound-option" data-sound="music" type="button">
+                                <span class="sound-emoji">♫</span>
+                                <span>Focus Music</span>
+                            </button>
+
+                        </div>
+
+                        <div class="sound-control">
+
+                            <span id="soundStatus">Quiet mode selected</span>
+
+                            <div class="volume-wrap">
+                                <span>♪</span>
+
+                                <input id="volume" aria-label="Sound volume" type="range" min="0" max="100" value="45">
+                            </div>
+
+                        </div>
+
+                        <audio id="ambientAudio" loop preload="none">
+
+                            <source src="./audio/focus-music.mp3" type="audio/mpeg">
+
+                            Your browser does not support audio playback.
+
+                        </audio>
+
+                        <p class="sound-hint">
+                            Play your focus music while you work.
+                        </p>
+
+                    </section>
+
+                </section>
+
             </div>
-            <div class="sound-control"><span id="soundStatus">Quiet mode selected</span><div class="volume-wrap"><span>♪</span><input id="volume" aria-label="Sound volume" type="range" min="0" max="100" value="45"></div></div>
-            <audio id="ambientAudio" loop preload="none"></audio>
-            <p class="sound-hint">Ambient audio files can be added to the <code>audio</code> folder.</p>
-          </section>
-        </section>
-      </div>
 
-      <section class="lower-grid">
-        <section class="panel tasks-panel" id="tasks">
-          <div class="panel-heading"><div><span class="section-tag">STAY ON TRACK</span><h3>My tasks <span class="count-pill" id="taskCount">0</span></h3></div><button class="small-add-btn" id="addTaskBtn" type="button">＋ Add task</button></div>
-          <form id="taskForm" class="task-form" hidden><input id="taskInput" maxlength="90" placeholder="What do you want to work on?" aria-label="New task name" required><button class="primary-btn compact" type="submit">Add</button><button class="cancel-btn" id="cancelTaskBtn" type="button">Cancel</button></form>
-          <div class="task-list" id="taskList"><div class="empty-state"><span>✧</span><p>Your task list is clear. Add one thing to begin.</p></div></div>
-          <div class="task-progress"><span id="taskProgressText">No tasks completed yet</span><div class="mini-progress"><span id="taskProgressBar"></span></div></div>
-        </section>
-        <section class="panel stats-panel" id="insights">
-          <div class="panel-heading"><div><span class="section-tag">YOUR CONSISTENCY</span><h3>Today at a glance</h3></div><span class="stats-icon">▥</span></div>
-          <div class="stats-cards">
-            <div class="stat-card"><span class="stat-icon purple">◷</span><strong id="todayMinutes">0<span> min</span></strong><small>FOCUS TIME</small></div>
-            <div class="stat-card"><span class="stat-icon gold">✧</span><strong id="todaySessions">0</strong><small>SESSIONS DONE</small></div>
-            <div class="stat-card"><span class="stat-icon green">✓</span><strong id="todayTasks">0</strong><small>TASKS COMPLETED</small></div>
-          </div>
-          <div class="week-heading"><span>THIS WEEK</span><span id="weekTotal">0 min focused</span></div>
-          <div class="week-bars" id="weekBars" aria-label="Focus minutes by day"></div>
-        </section>
-      </section>
-      <footer class="footer"><span>Made for moments that matter.</span><span>FOCUSFLOW <b>✳</b></span></footer>
-    </main>
-  </div>
+            <!-- LOWER DASHBOARD -->
+            <section class="lower-grid">
 
-  <dialog id="customDialog" class="custom-dialog"><form method="dialog" id="customForm"><div class="dialog-top"><div><span class="section-tag">MAKE IT YOURS</span><h3>Custom session</h3></div><button class="dialog-close" value="cancel" aria-label="Close">×</button></div><p class="muted">Choose how long you’d like to focus.</p><label for="customMinutes">Duration in minutes</label><input id="customMinutes" type="number" min="1" max="240" value="30" required><div class="dialog-actions"><button class="cancel-btn" value="cancel">Cancel</button><button class="primary-btn compact" id="applyCustom" value="confirm">Apply duration</button></div></form></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+                <!-- TASK MANAGEMENT -->
+                <section class="panel tasks-panel" id="tasks">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="section-tag">STAY ON TRACK</span>
+
+                            <h3>
+                                My tasks
+                                <span class="count-pill" id="taskCount">0</span>
+                            </h3>
+                        </div>
+
+                        <button class="small-add-btn" id="addTaskBtn" type="button">
+                            ＋ Add task
+                        </button>
+
+                    </div>
+
+                    <form id="taskForm" class="task-form" hidden>
+
+                        <input id="taskInput" maxlength="90" placeholder="What do you want to work on?"
+                            aria-label="New task name" required>
+
+                        <button class="primary-btn compact" type="submit">
+                            Add
+                        </button>
+
+                        <button class="cancel-btn" id="cancelTaskBtn" type="button">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                    <div class="task-list" id="taskList">
+
+                        <div class="empty-state">
+                            <span>✧</span>
+                            <p>Your task list is clear. Add one thing to begin.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="task-progress">
+
+                        <span id="taskProgressText">
+                            No tasks completed yet
+                        </span>
+
+                        <div class="mini-progress">
+                            <span id="taskProgressBar"></span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PRODUCTIVITY STATISTICS -->
+                <section class="panel stats-panel" id="insights">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="section-tag">YOUR CONSISTENCY</span>
+                            <h3>Today at a glance</h3>
+                        </div>
+
+                        <span class="stats-icon">▥</span>
+
+                    </div>
+
+                    <div class="stats-cards">
+
+                        <div class="stat-card">
+
+                            <span class="stat-icon purple">◷</span>
+
+                            <strong id="todayMinutes">
+                                0<span> min</span>
+                            </strong>
+
+                            <small>FOCUS TIME</small>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <span class="stat-icon gold">✧</span>
+
+                            <strong id="todaySessions">0</strong>
+
+                            <small>SESSIONS DONE</small>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <span class="stat-icon green">✓</span>
+
+                            <strong id="todayTasks">0</strong>
+
+                            <small>TASKS COMPLETED</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="week-heading">
+
+                        <span>THIS WEEK</span>
+
+                        <span id="weekTotal">
+                            0 min focused
+                        </span>
+
+                    </div>
+
+                    <div class="week-bars" id="weekBars" aria-label="Focus minutes by day">
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <span>Made for moments that matter.</span>
+
+                <span>
+                    FOCUSFLOW <b>✳</b>
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- CUSTOM TIMER DIALOG -->
+    <dialog id="customDialog" class="custom-dialog">
+
+        <form method="dialog" id="customForm">
+
+            <div class="dialog-top">
+
+                <div>
+                    <span class="section-tag">MAKE IT YOURS</span>
+                    <h3>Custom session</h3>
+                </div>
+
+                <button class="dialog-close" value="cancel" aria-label="Close">
+                    ×
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Choose how long you’d like to focus.
+            </p>
+
+            <label for="customMinutes">
+                Duration in minutes
+            </label>
+
+            <input id="customMinutes" type="number" min="1" max="240" value="30" required>
+
+            <div class="dialog-actions">
+
+                <button class="cancel-btn" value="cancel">
+                    Cancel
+                </button>
+
+                <button class="primary-btn compact" id="applyCustom" value="confirm">
+                    Apply duration
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- NOTIFICATION -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
